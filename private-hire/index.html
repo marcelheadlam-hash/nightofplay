@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Private Hire · Hosted Games Night for Events in London · Night of Play</title>
+<meta name="description" content="Hire Night of Play for your event: a hosted premium games night for work socials, Christmas parties, birthdays and more. Up to 2 hours, we bring everything.">
+<link rel="canonical" href="https://www.nightofplay.com/private-hire/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Night of Play">
+<meta property="og:title" content="Private Hire · Night of Play">
+<meta property="og:description" content="Hire Night of Play for your event: a hosted premium games night for work socials, Christmas parties, birthdays and more. Up to 2 hours, we bring everything.">
+<meta property="og:url" content="https://www.nightofplay.com/private-hire/">
+<meta property="og:image" content="https://www.nightofplay.com/assets/hire/h1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Night of Play Private Hire", "serviceType": "Hosted games night for private events", "areaServed": "United Kingdom", "provider": {"@type": "Organization", "name": "Night of Play", "url": "https://www.nightofplay.com/"}, "url": "https://www.nightofplay.com/private-hire/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Ethnocentric';
+    src: url('/assets/ethnocentric.woff2') format('woff2'), url('/assets/ethnocentric.woff') format('woff');
+    font-weight: 400 900; font-display: swap;
+  }
+
+  /* Single light screen: logo, why-line, CTA, menu. Each section opens as a full-screen panel. */
+  :root {
+    --bg: #ffffff;
+    --fg: #0a0a0c;
+    --muted: rgba(10,10,12,.72);
+    --line: rgba(10,10,12,.16);
+    --pink: #d4119f;           /* darker than the neon pink so small text stays readable on white */
+    --blue: #4d5cff;
+    --red: #e02a2a; --green: #16a653; --yellow: #f2b705;
+    --glow: 0 6px 22px rgba(212,17,159,.28), 0 2px 6px rgba(0,0,0,.12);
+    --halo: 0 0 14px rgba(255,255,255,.95), 0 0 4px rgba(255,255,255,.9);
+    --display: 'Ethnocentric', 'Orbitron', 'Arial Black', sans-serif;
+    --body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--body);
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+
+
+  /* Home screen */
+  .home { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; gap: 28px;
+    padding-block: clamp(28px, 5vw, 56px) 96px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  /* Background video (1380×1080). Shown whole, never cropped: it fits inside the screen
+     and the black backdrop fills whatever space is left, like a cinema screen. */
+  .bg { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%;
+    object-fit: contain; object-position: center; background: transparent; }
+  .brand { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  .brand img { width: clamp(130px, 13vw, 180px); height: auto; filter: drop-shadow(0 0 12px rgba(255,255,255,.9)); }
+  .tagline { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 4.6vw, 58px); line-height: 1.1; letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; max-width: 18ch; text-shadow: var(--halo), 0 0 30px rgba(255,255,255,.8); }
+  .strap { font-family: var(--display); font-weight: 700; font-size: clamp(13px, 1.3vw, 16px); letter-spacing: .24em; text-transform: uppercase; margin-bottom: -6px; text-shadow: var(--halo); }
+  .anyone { font-size: clamp(15px, 1.4vw, 17px); font-weight: 600; line-height: 1.5; text-wrap: balance; text-shadow: var(--halo); margin-block: 10px 14px; }
+  .occasions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; }
+  .occ { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 8px; align-content: start; padding: 22px; border-radius: 16px; border: 2px solid rgba(0,0,0,.22); background: rgba(0,0,0,.025); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .occ:hover, .occ:focus-visible { transform: translateY(-3px); border-color: var(--fg); box-shadow: var(--glow); }
+  .occ b { font-family: var(--display); font-weight: 900; font-size: clamp(18px, 1.9vw, 22px); text-transform: uppercase; line-height: 1.2; }
+  .occ span { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .sub { font-size: clamp(16px, 1.6vw, 19px); line-height: 1.55; color: var(--muted); max-width: 46ch; text-wrap: balance; }
+  nav.menu { display: flex; flex-direction: column; align-items: center; gap: .15em; }
+  nav.menu a {
+    font-family: var(--display); font-weight: 700; text-transform: uppercase; text-decoration: none; color: var(--fg);
+    font-size: clamp(24px, 3.6vw, 46px); line-height: 1.08; letter-spacing: .02em; text-align: center;
+    transition: color .25s ease, transform .25s ease;
+  }
+  nav.menu a { text-shadow: var(--halo); }
+  nav.menu a:hover, nav.menu a:focus-visible { color: var(--pink); transform: scale(1.03); outline: none; }
+  .foot { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: auto; padding-top: 12px; }
+  .socials { display: flex; gap: 14px; }
+  .socials a { width: 48px; height: 48px; border: 2px solid var(--fg); border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.6); }
+  .socials svg { width: 52%; height: 52%; }
+  .seo-links { font-size: 13px; line-height: 1.6; text-align: center; text-shadow: var(--halo); }
+  .seo-links a { color: var(--fg); text-decoration: none; } .seo-links a:hover { color: var(--pink); }
+  .legal { font-size: 12px; line-height: 1.6; color: var(--muted); text-shadow: var(--halo); text-align: center; max-width: 64ch; }
+
+  /* Panels */
+  .panel {
+    position: fixed; inset: 0; z-index: 30; overflow-y: auto; scrollbar-gutter: stable;
+    background: var(--bg);
+    padding-block: calc(env(safe-area-inset-top, 0px) + clamp(28px, 5vw, 56px)) calc(env(safe-area-inset-bottom, 0px) + 64px);
+    padding-left: max(20px, calc(env(safe-area-inset-left, 0px) + 5vw)); padding-right: max(20px, calc(env(safe-area-inset-right, 0px) + 5vw));
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(28px, 4vw, 48px); }
+  .panel-head h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 5.5vw, 68px); letter-spacing: .02em; }
+  .close { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--fg); display: grid; place-items: center; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+  .close:hover { transform: rotate(90deg); box-shadow: var(--glow); }
+  .close svg { width: 46%; height: 46%; }
+
+  /* Our Story */
+  .story { display: grid; gap: clamp(40px, 6vw, 64px); }
+  .story .why { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.2; text-wrap: balance; }
+  .story .why em { font-style: normal; color: var(--pink); }
+  .prose { display: grid; gap: 16px; font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; color: var(--muted); }
+  .prose strong { color: var(--fg); font-weight: 600; }
+  .label { font-family: var(--display); font-weight: 700; font-size: clamp(14px, 1.3vw, 16px); letter-spacing: .16em; text-transform: uppercase; color: var(--fg); margin-bottom: 18px; }
+  .label::before { content: ""; display: inline-block; width: 18px; height: 2px; background: var(--pink); vertical-align: middle; margin-right: 12px; }
+  .section { display: grid; }
+  .clients { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .clients span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 15px; color: var(--fg); }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+  .steps li { padding-top: 14px; border-top: 2px solid var(--fg); display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .steps .n { font-family: var(--display); font-weight: 900; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+  .steps b { font-size: 18px; font-weight: 600; }
+  .steps span { font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .beliefs { list-style: none; display: grid; gap: 0; }
+  .beliefs li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 6px 28px; padding-block: 18px; border-top: 1px solid var(--line); }
+  .beliefs b { font-family: var(--display); font-weight: 700; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.3; text-transform: uppercase; letter-spacing: .02em; }
+  .beliefs span { font-size: 16px; line-height: 1.55; color: var(--muted); }
+  @media (max-width: 640px) { .beliefs li { grid-template-columns: 1fr; } }
+  .photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .photos > div { display: block; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: #eee; max-width: 100%; }
+  .photos img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+    @media (max-width: 640px) { .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .closing { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding-top: 12px; }
+  .closing p { font-family: var(--display); font-weight: 700; font-size: clamp(18px, 2.2vw, 26px); text-wrap: balance; }
+  .closing .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .proof { font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--fg); letter-spacing: .02em; text-shadow: var(--halo); }
+  .proofs { display: grid; gap: 2px; }
+  .proof strong { color: var(--fg); font-weight: 600; }
+  .dropcap::first-letter { float: left; font-family: var(--display); font-weight: 900; font-size: 3.3em; line-height: .82; padding: 6px 12px 0 0; color: var(--pink); }
+  .quiz { margin-top: clamp(28px, 4vw, 44px); border: 2px solid var(--fg); border-radius: 18px; padding: clamp(22px, 3vw, 34px); display: grid; gap: 14px; justify-items: center; text-align: center; background: rgba(0,0,0,.03); }
+  .quiz .k { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--pink); }
+  .quiz .q { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.6vw, 30px); line-height: 1.25; text-wrap: balance; }
+  .quiz .a { font-size: clamp(17px, 1.7vw, 20px); line-height: 1.5; color: var(--muted); text-wrap: balance; }
+  .quiz .a strong { color: var(--fg); }
+  .btn { border: 0; cursor: pointer; }
+  .urgency { font-size: 14px; color: var(--pink); }
+  /* Why play */
+  .hook { font-family: var(--display); font-weight: 900; font-size: clamp(34px, 6vw, 76px); line-height: 1.05; text-transform: uppercase; text-wrap: balance; }
+  .hook em { font-style: normal; color: var(--pink); }
+  .hook-sub { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.55; color: var(--muted); margin-top: 14px; }
+  .reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; margin-top: clamp(28px, 4vw, 44px); }
+  .reasons div { display: grid; gap: 10px; align-content: start; min-width: 0; padding: 24px 0 0; border-top: 1px solid var(--line); }
+  .reasons b { font-family: var(--display); font-weight: 700; font-size: clamp(18px, 1.9vw, 23px); line-height: 1.25; text-transform: uppercase; }
+  .reasons span { font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .btn { display: inline-block; text-decoration: none; background: var(--fg); color: #fff; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding: 16px 26px; border-radius: 999px; transition: box-shadow .25s ease, transform .25s ease; }
+  .btn:hover { box-shadow: var(--glow); transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--fg); border: 2px solid var(--fg); }
+
+  /* Events */
+  .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; }
+  .ev { display: grid; gap: 10px; align-content: start; grid-template-rows: auto auto auto auto 1fr; text-decoration: none; padding: 26px; border-radius: 16px; border: 2px solid rgba(0,0,0,.22); background: rgba(0,0,0,.025); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .ev:hover { transform: translateY(-4px); border-color: var(--fg); box-shadow: var(--glow); }
+  .ev .kicker { font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--pink); }
+  .ev .t { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.2vw, 26px); text-transform: uppercase; line-height: 1.2; }
+  .ev .m { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .ev .cta { justify-self: start; align-self: end; margin-top: 8px; font-family: var(--display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 2px solid var(--fg); padding-bottom: 3px; }
+
+
+  .note { font-size: 16px; color: var(--muted); line-height: 1.6; }
+  .note a { color: var(--fg); }
+  /* Sound toggle */
+  .sound-btn { position: fixed; right: calc(env(safe-area-inset-right, 0px) + clamp(16px, 3vw, 32px)); bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 3vw, 32px)); z-index: 5;
+    width: 50px; height: 50px; border: 2px solid var(--fg); border-radius: 50%; background: rgba(255,255,255,.7); backdrop-filter: blur(4px); color: var(--fg); display: grid; place-items: center; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+  .sound-btn:hover { transform: translateY(-3px); box-shadow: var(--glow); }
+  .sound-btn svg { width: 52%; height: 52%; }
+  .sound-btn .icon-unmuted { display: none; }
+  .sound-btn.is-unmuted .icon-muted { display: none; }
+  .sound-btn.is-unmuted .icon-unmuted { display: block; }
+  @media (max-width: 600px) { .home { padding-bottom: 110px; } }
+  /* Private Hire */
+  .formats { display: grid; gap: 20px; max-width: 900px; width: 100%; margin-inline: auto; }
+  .format { display: grid; gap: 14px; align-content: start; min-width: 0; padding: clamp(22px, 3vw, 32px); border-radius: 18px; border: 2px solid rgba(0,0,0,.22); background: rgba(0,0,0,.025); }
+  .format .k { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--pink); }
+  .format h3 { font-family: var(--display); font-weight: 900; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; text-transform: uppercase; }
+  .format p { font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .format ul { list-style: none; display: grid; gap: 8px; padding-top: 6px; }
+  .format li { font-size: 15px; line-height: 1.5; color: var(--fg); padding-left: 22px; position: relative; }
+  .format li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 2px; background: var(--pink); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stats div { border-top: 2px solid var(--fg); padding-top: 12px; display: grid; gap: 4px; }
+  .stats b { font-family: var(--display); font-weight: 900; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; }
+  .stats span { font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .enquiry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; border: 2px solid var(--fg); border-radius: 18px; padding: clamp(22px, 3vw, 34px); background: rgba(0,0,0,.025); }
+  .enquiry label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: .02em; min-width: 0; }
+  .enquiry label.full { grid-column: 1 / -1; }
+  .enquiry input, .enquiry select, .enquiry textarea { width: 100%; font: inherit; font-weight: 400; font-size: 16px; color: var(--fg); background: #fff; border: 1px solid rgba(0,0,0,.25); border-radius: 10px; padding: 12px 14px; }
+  .enquiry select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #000 50%), linear-gradient(135deg, #000 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+  .enquiry select option { color: #000; background: #fff; }
+  .enquiry textarea { min-height: 120px; resize: vertical; }
+  .enquiry input:focus, .enquiry select:focus, .enquiry textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px rgba(212,17,159,.2); }
+  .enquiry .send { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+  #p-hire .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .clients .more { border: 0; padding-inline: 4px; color: var(--muted); }
+  .photos img.pos-right { object-position: 70% center; }
+  .enquiry .send span { font-size: 14px; color: var(--muted); }
+  .enquiry .msg { grid-column: 1 / -1; font-size: 16px; line-height: 1.5; }
+  .enquiry .msg.err { color: var(--red); }
+  @media (max-width: 640px) { .enquiry { grid-template-columns: 1fr; } }
+  /* App in development */
+  .app-card { display: grid; gap: 14px; justify-items: start; padding: clamp(24px, 3.4vw, 40px); border-radius: 18px; border: 2px solid var(--fg);
+    background: radial-gradient(ellipse 80% 120% at 100% 0%, rgba(255,43,214,.10), rgba(77,92,255,.06) 55%, rgba(0,0,0,.015)); }
+  .app-pill { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--pink); border: 1px solid var(--pink); border-radius: 999px; padding: 8px 14px; }
+  .app-name { font-family: var(--display); font-weight: 900; font-size: clamp(24px, 3.4vw, 42px); line-height: 1.15; text-transform: uppercase; text-wrap: balance; }
+  .app-sub { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; color: var(--muted); max-width: none; text-wrap: pretty; }
+  .perks { list-style: none; justify-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 20px 24px; margin-block: 10px 4px; }
+  .perks li { display: grid; gap: 6px; align-content: start; min-width: 0; padding-top: 12px; border-top: 2px solid var(--line); }
+  .perks li:nth-child(4n+1) { border-top-color: var(--red); } .perks li:nth-child(4n+2) { border-top-color: var(--blue); }
+  .perks li:nth-child(4n+3) { border-top-color: var(--green); } .perks li:nth-child(4n+4) { border-top-color: var(--yellow); }
+  .perks b { font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.3; text-transform: uppercase; letter-spacing: .03em; }
+  .perks span { font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .app-soon { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; }
+  .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .play-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; line-height: 1; background: rgba(255,255,255,.7); backdrop-filter: blur(4px); }
+  .play-btn svg { width: 14px; height: 14px; }
+  /* Play mode: the PLAY button clears the home screen so the video plays on its own. A tap, click or key brings it back. */
+  /* The home screen is plain white. The video only appears, in full colour, after PLAY. */
+  .bg, .bg-fill, .sound-btn { opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s ease; }
+  body.idle .bg, body.idle .bg-fill, body.idle .sound-btn { opacity: 1; visibility: visible; }
+  body.idle .sound-btn { color: #fff; border-color: #fff; background: rgba(0,0,0,.45); }
+  /* While the video plays, the screen behind it goes black, like a cinema screen. */
+  .bg-fill { position: fixed; inset: 0; z-index: -3; background: #000; }
+  .brand, nav.menu, .foot { transition: opacity .7s ease, visibility .7s ease; }
+  body.idle .brand, body.idle nav.menu, body.idle .foot { opacity: 0; visibility: hidden; pointer-events: none; }
+  .isnt { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 26px; }
+  .isnt div { display: grid; gap: 12px; align-content: start; padding-top: 18px; border-top: 2px solid var(--fg); }
+  .isnt div.no { border-top-color: var(--line); }
+  .isnt b { font-family: var(--display); font-weight: 900; font-size: clamp(20px, 2.2vw, 26px); text-transform: uppercase; }
+  .isnt ul { list-style: none; display: grid; gap: 10px; }
+  .isnt li { font-size: 17px; line-height: 1.5; padding-left: 26px; position: relative; }
+  .isnt li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--green); }
+  .isnt .no li { color: var(--muted); }
+  .isnt .no li::before { content: "✕"; color: var(--red); }
+  .canyou { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
+  .canyou li { font-size: clamp(17px, 1.7vw, 20px); line-height: 1.5; padding-left: 22px; position: relative; }
+  .canyou li::before { content: ""; position: absolute; left: 0; top: .7em; width: 10px; height: 2px; background: var(--pink); }
+  .anyone .just { color: var(--pink); font-weight: 800; font-size: 1.25em; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; display: block; margin-top: 6px; }
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); max-width: 1000px; text-decoration: none; color: var(--fg); border: 2px solid var(--fg); border-radius: 22px; overflow: hidden; background: #fff; transition: transform .25s ease, box-shadow .25s ease; }
+  .feature:hover { transform: translateY(-4px); box-shadow: var(--glow); }
+  .feature.ev { padding: 0; gap: 0; grid-template-rows: none; background: #fff; border: 2px solid var(--fg); border-radius: 22px; }
+  .f-img { position: relative; min-height: 340px; background: #111; }
+  .f-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .f-date { position: absolute; top: 18px; left: 18px; display: grid; justify-items: center; background: var(--pink); color: #fff; border-radius: 14px; padding: 10px 16px; font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.1; }
+  .f-date b { font-size: 40px; font-weight: 900; letter-spacing: 0; }
+  .f-date small { font-size: 11px; opacity: .9; }
+  .f-body { display: grid; gap: 14px; align-content: start; padding: clamp(24px, 3.4vw, 40px); }
+  .feature .kicker { font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--pink); }
+  .f-title { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; text-transform: uppercase; }
+  .f-sub { font-size: 18px; color: var(--muted); margin-top: -4px; }
+  .f-meta { list-style: none; display: grid; gap: 8px; padding-block: 14px; border-block: 1px solid var(--line); }
+  .f-meta li { font-size: 16px; line-height: 1.4; display: flex; gap: 14px; }
+  .f-meta b { font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; min-width: 58px; padding-top: 3px; color: var(--muted); }
+  .f-can { font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .f-can strong { color: var(--fg); }
+  .f-btn { justify-self: start; margin-top: 4px; }
+  @media (max-width: 720px) { .feature { grid-template-columns: 1fr; } .f-img { min-height: 260px; } }
+  .wl-head { font-family: var(--display); font-weight: 900; font-size: clamp(22px, 2.6vw, 30px); text-transform: uppercase; color: var(--fg); }
+  .waitlist { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; align-items: end; max-width: 760px; margin-top: 16px; }
+  .waitlist label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--fg); }
+  .waitlist input { font: inherit; font-weight: 400; font-size: 16px; color: var(--fg); border: 1px solid rgba(0,0,0,.25); border-radius: 999px; padding: 14px 18px; background: #fff; width: 100%; }
+  .waitlist input:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px rgba(212,17,159,.2); }
+  .waitlist .btn { color: #fff; }
+  .wl-small, .wl-msg { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+  .wl-msg { font-size: 16px; color: var(--fg); }
+  .wl-or { margin-top: 22px; font-size: 14px; }
+  .step-art { position: relative; height: 170px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 10px; transition: transform .25s ease; }
+  .step-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .step-num { position: absolute; top: 12px; left: 12px; background: #fff; color: #0a0a0c; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-family: var(--display); font-weight: 900; font-size: 13px; letter-spacing: .08em; }
+  #p-how .steps .step-num { color: #0a0a0c; font-size: 13px; line-height: normal; }
+  .nop-card:hover .nop-panel { transform: translateY(-3px); }
+  #p-how .steps li { border-top: 0; padding-top: 0; }
+  #p-how .steps { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .note-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .note .btn { color: #fff; } .note .btn.ghost { color: var(--fg); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<style>
+  .hire-page { max-width: 1180px; margin: 0 auto; padding: 0 max(20px, 5vw) 64px; }
+  .hire-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; margin: 0 auto; padding: 20px max(20px, 5vw); }
+  .hire-top img { width: 96px; height: auto; display: block; }
+  .hire-top nav { display: flex; gap: 20px; font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .hire-top nav a { text-decoration: none; } .hire-top nav a:hover { color: var(--pink); }
+  .hire-page h1 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 5.5vw, 68px); letter-spacing: .02em; margin: clamp(16px, 3vw, 32px) 0 clamp(28px, 4vw, 48px); }
+  .site-foot { border-top: 1px solid var(--line); padding: 40px 20px 48px; }
+  .foot-cols { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+  .foot-h { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 12px; }
+  .foot-cols ul { list-style: none; display: grid; gap: 8px; font-size: 14px; }
+  .foot-cols a { text-decoration: none; color: var(--muted); } .foot-cols a:hover { color: var(--pink); }
+  .site-foot .legal { max-width: 1120px; margin: 32px auto 0; text-align: left; text-shadow: none; }
+</style>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<header class="hire-top"><a href="/" aria-label="Night of Play home"><img src="/assets/nop-logo-640.png" alt="Night of Play" width="640" height="411"></a>
+<nav aria-label="Main"><a href="/#events">Events</a><a href="/guides/">Guides</a></nav></header>
+<main class="hire-page" id="p-hire">
+<h1>Private Hire</h1>
+
+  <div class="story">
+    <div class="section" style="gap:22px">
+      <p class="why">Nobody bonds over <em>drinks.</em></p>
+      <div class="prose">
+        <p>Most gatherings go the same way: a room, a few drinks, and everyone drifting back to the people they already know. Give people something to compete over and that changes in minutes. <strong>Competition is the one language every room speaks.</strong></p>
+        <p>We bring the Night of Play show to your event: work socials and Christmas parties, birthdays, members’ evenings, weddings, fundraisers and community nights. A professional host, all the kit and games everyone already knows how to play.</p>
+      </div>
+      <div class="clients" aria-label="Organisations we've hosted for"><span>The Crown Estate</span><span>NHS</span><span>MYO Piccadilly</span><span>University of Essex</span><span>Arkhiventeros</span><span>Lucky Egg</span><span class="more">&amp; many more</span></div>
+      <span class="btns"><button class="btn" type="button" data-scroll="hire-enquire">Get a proposal</button><a class="btn ghost" href="tel:+447508081454">Call 07508 081454</a></span>
+    </div>
+
+    <div class="section">
+      <p class="label">Pick your occasion</p>
+      <div class="occasions">
+        <button type="button" class="occ" data-occasion="Birthday"><b>Birthdays</b><span>Turn the party into a show, with the birthday guest in the spotlight.</span></button>
+        <button type="button" class="occ" data-occasion="Team building"><b>Team building</b><span>Mix departments onto teams and watch them talk.</span></button>
+        <button type="button" class="occ" data-occasion="Christmas party"><b>Christmas parties</b><span>The year-end night people actually remember.</span></button>
+        <button type="button" class="occ" data-occasion="Large group"><b>Large groups</b><span>From 20 to 300 guests, in person, online or hybrid.</span></button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="stats">
+        <div><b>20+</b><span>organisations hosted</span></div>
+        <div><b>Up to 300</b><span>guests per show</span></div>
+        <div><b>1 week</b><span>fastest turnaround</span></div>
+        <div><b>72 hours</b><span>to reply to your enquiry</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="formats">
+        <div class="format">
+          <span class="k">A Premium Games Night</span>
+          <h3>We run it. You enjoy it.</h3>
+          <p>A host on the mic, your guests on teams, and games anyone can play: no trivia knowledge needed. We set up before guests arrive and pack down after, so you get to be a guest at your own event.</p>
+          <ul>
+            <li><b>How long:</b> up to 2 hours, fitted around your food, speeches or drinks.</li>
+            <li><b>We bring:</b> the host, mic and speakers, projector, buzzers or phone play, and live scoring.</li>
+            <li><b>You bring:</b> a room, a wall or screen to project on, and a plug socket.</li>
+            <li><b>Nobody's put on the spot:</b> no drinking games, no humiliation, and anyone can join in from their seat.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <p class="label">How it works</p>
+      <ol class="steps">
+        <li><span class="n">01</span><b>Tell us about your event</b><span>Your date, numbers, venue and what you want people to walk away with. One short conversation is enough.</span></li>
+        <li><span class="n">02</span><b>We build the show around you</b><span>We write the rounds around your group, inside jokes included. You sign them off first.</span></li>
+        <li><span class="n">03</span><b>We bring the kit</b><span>A host, buzzers or phones, the big screen and live scoring, all set up before your guests arrive.</span></li>
+        <li><span class="n">04</span><b>Your guests play</b><span>We run it from the front, all the way to the winners. You take the credit.</span></li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <p class="label">Any size, anywhere</p>
+      <ul class="beliefs">
+        <li><b>Smaller rooms</b><span>Real buzzers, the kind you’ve seen on TV. They make a room sound like a studio.</span></li>
+        <li><b>Larger rooms</b><span>Everyone’s phone becomes the buzzer. Nothing to download, and up to 300 devices at once.</span></li>
+        <li><b>Online or hybrid</b><span>Remote players buzz, score and win on exactly the same terms as the people in the room.</span></li>
+      </ul>
+    </div>
+
+    <div class="section" style="gap:18px">
+      <div class="photos">
+        <div><img loading="lazy" src="/assets/hire/h1.jpg" alt="Colleagues laughing around red game buzzers"></div>
+        <div><img loading="lazy" src="/assets/hire/h3.jpg" alt="A Speed Trivia question and leaderboard on a big screen"></div>
+        <div><img loading="lazy" class="pos-right" src="/assets/hire/h2.jpg" alt="Four colleagues reacting to an answer"></div>
+        <div><img loading="lazy" src="/assets/hire/h6.jpg" alt="Guests smiling around the game table"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <p class="label">Common questions</p>
+      <ul class="beliefs">
+        <li><b>How much does it cost?</b><span>Around £15 per guest, per hour. Your quote depends on group size, format and tailoring. Regular bookings cost less per event.</span></li>
+        <li><b>How far ahead should we book?</b><span>Christmas and year-end dates go early, so book as soon as you have one.</span></li>
+        <li><b>What’s included?</b><span>A professional host (with a co-host for larger groups), buzzers or phone play, big-screen visuals, live scoring, tailored questions, setup and pack-down.</span></li>
+        <li><b>Where do you run events?</b><span>Across the UK, at your venue. We bring everything.</span></li>
+      </ul>
+    </div>
+
+    <div class="section" id="hire-enquire">
+      <p class="label">Tell us your date</p>
+      <form class="enquiry" id="hireForm" action="https://formspree.io/f/meepbzdr" method="POST">
+        <input type="hidden" name="_subject" value="Private hire enquiry (nightofplay.com)">
+        <input type="hidden" name="source" value="nightofplay.com/private-hire/">
+        <input type="hidden" name="experience" value="Premium Games Night">
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Organisation or occasion<input name="organisation" autocomplete="organization" placeholder="e.g. company, club, 30th birthday" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+        <label>Event date<input type="date" name="event_date" required></label>
+        <label>Group size<input type="number" name="group_size" min="1" inputmode="numeric" required></label>
+        <label class="full">Anything else we should know?<textarea name="message" placeholder="Venue, occasion, in person or online…"></textarea></label>
+        <div class="send"><button class="btn" type="submit">Send enquiry</button><span>No deposit to see a proposal. Or email <a href="mailto:info@nightofplay.com">info@nightofplay.com</a> or call <a href="tel:+447508081454">07508 081454</a></span></div>
+        <p class="msg" id="hireMsg" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-cols">
+    <div><p class="foot-h">Events</p><ul><li><a href="/valentines-singles-london/">Valentine&#x27;s for Singles in London</a></li><li><a href="/singles-events-london/">Singles Events in London</a></li><li><a href="/singles-brunch-london/">Singles Brunch in London</a></li><li><a href="/speed-dating-alternative-london/">A Speed Dating Alternative in London</a></li><li><a href="/games-night-london/">Games Night for Singles in London</a></li><li><a href="/rnb-night-london/">RnB Nights for Singles in London</a></li></ul></div>
+    <div><p class="foot-h">Guides</p><ul><li><a href="/guides/">All guides</a></li><li><a href="/guides/meet-people-without-dating-apps/">How to Meet People in London Without Dating Apps</a></li><li><a href="/guides/where-to-meet-singles-london/">Where to Meet Singles in London</a></li><li><a href="/guides/going-to-a-singles-event-alone/">Going to a Singles Event Alone: What to Expect</a></li><li><a href="/guides/dating-app-fatigue/">Tired of Dating Apps? What to Try Instead</a></li><li><a href="/guides/first-date-ideas-london/">Fun First Date Ideas in London</a></li><li><a href="/guides/how-to-start-a-conversation-with-a-stranger/">How to Start a Conversation With Someone New</a></li><li><a href="/guides/why-dating-feels-like-a-job-interview/">Why Dating Feels Like a Job Interview (And How to Change It)</a></li><li><a href="/guides/being-single-should-be-fun-again/">Being Single Should Be Fun Again</a></li></ul></div>
+    <div><p class="foot-h">Night of Play</p><ul><li><a href="/">Home</a></li><li><a href="/#how-it-works">How it works</a></li><li><a href="/#events">Events</a></li><li><a href="/private-hire/">Private hire</a></li><li><a href="https://www.instagram.com/nightofplay" rel="noopener">Instagram</a></li><li><a href="mailto:info@nightofplay.com">info@nightofplay.com</a></li><li><a href="/privacy/">Privacy &amp; cookies</a></li></ul></div>
+  </div>
+  <p class="legal">© 2026 Afterglow Ltd, trading as Night of Play · Registered in England &amp; Wales, company no. 16506837 · 27 Old Gloucester Street, London WC1N 3AX</p>
+</footer>
+<script>
+/* private hire: in-panel scroll buttons and the enquiry form */
+document.querySelectorAll("[data-scroll]").forEach(function (b) {
+  b.addEventListener("click", function () { document.getElementById(b.dataset.scroll).scrollIntoView({ behavior: "smooth", block: "start" }); });
+});
+document.querySelectorAll("[data-occasion]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var org = document.querySelector('#hireForm [name="organisation"]');
+    if (org && !org.value) org.value = b.dataset.occasion;
+    document.getElementById("hire-enquire").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+(function () {
+  var f = document.getElementById("hireForm"), msg = document.getElementById("hireMsg");
+  if (!f || !window.fetch) return;
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
+    fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error();
+        f.querySelectorAll("label, .send").forEach(function (el) { el.hidden = true; });
+        msg.className = "msg"; msg.textContent = "Thanks, we’ve got it. We’ll come back to you within 72 hours.";
+      })
+      .catch(function () {
+        msg.className = "msg err"; msg.textContent = "That didn’t send. Please try again, or email info@nightofplay.com.";
+        btn.disabled = false; btn.textContent = "Send enquiry";
+      })
+      .then(function () { msg.hidden = false; });
+  });
+})();
+
+
+</script>
+</body>
+</html>
