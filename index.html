@@ -303,8 +303,6 @@
 </head>
 <body>
 
-<div class="bg-fill" aria-hidden="true"></div>
-<video class="bg" id="bgv" aria-hidden="true" muted loop playsinline preload="none"></video>
 
 <main class="home" id="home">
   <div class="brand">
@@ -312,7 +310,6 @@
     <h1 class="tagline" id="tagline">Hosted games for London singles.</h1>
     <div class="hero-btns">
       <a class="btn" href="/13-feb/">Sat 13th Feb: see the details</a>
-      <button class="btn ghost play-btn" type="button" id="playBtn" aria-label="Play the video with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Play</button>
     </div>
     <div class="proofs">
       <p class="proof">Coming solo? Most people do.</p>
@@ -491,10 +488,6 @@
 </section>
 
 
-<button class="sound-btn" id="soundBtn" type="button" aria-label="Unmute sound" title="Unmute">
-  <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><line x1="17" y1="9" x2="22" y2="14"/><line x1="22" y1="9" x2="17" y2="14"/></svg>
-  <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a4 4 0 0 1 0 7"/><path d="M19 6a7.5 7.5 0 0 1 0 12"/></svg>
-</button>
 
 <script>
 /* =====================================================================
@@ -529,11 +522,6 @@ function show() {
     if (key === k) p.scrollTop = 0;
   });
   document.body.style.overflow = panels[k] ? "hidden" : "";
-  // Opening a page stops the video and its sound. The video only ever starts from PLAY.
-  if (panels[k]) {
-    document.getElementById("bgv").pause();
-    document.body.classList.remove("idle");
-  }
 }
 window.addEventListener("hashchange", show); show();
 document.addEventListener("keydown", function (e) {
@@ -592,55 +580,6 @@ document.querySelectorAll("[data-occasion]").forEach(function (b) {
 })();
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-/* play mode: PLAY hides the words and plays the video with sound, carrying on from where it stopped.
-   A tap, click or key press stops it and brings the plain home screen back. */
-(function () {
-  var body = document.body, video = document.getElementById("bgv"),
-      soundBtn = document.getElementById("soundBtn"), playBtn = document.getElementById("playBtn"),
-      swallow = false, swallowTimer = null;
-  function playing() { return body.classList.contains("idle"); }
-  function setSound(on) {
-    video.muted = !on;
-    soundBtn.classList.toggle("is-unmuted", on);
-    soundBtn.setAttribute("aria-label", on ? "Mute sound" : "Unmute sound");
-    soundBtn.title = on ? "Mute" : "Unmute";
-  }
-  playBtn.addEventListener("click", function () {
-    // The video only downloads the first time someone presses PLAY. Phones get the lighter 4.9MB cut.
-    if (!video.getAttribute("src")) {
-      video.src = window.matchMedia("(max-width: 768px)").matches ? "assets/nop-bg-mobile.mp4" : "assets/nop-bg.mp4";
-    }
-    setSound(true);
-    var p = video.play();
-    // If the browser refuses sound, keep the video playing muted rather than stopping it.
-    if (p && p.catch) p.catch(function () { setSound(false); video.play().catch(function () {}); });
-    body.classList.add("idle");
-  });
-  function stop() { video.pause(); body.classList.remove("idle"); }
-  // That first tap only stops the video, so it can't hit a link that was invisible.
-  document.addEventListener("pointerdown", function (e) {
-    if (!playing()) return;
-    if (e.target.closest && e.target.closest("#soundBtn")) return;
-    swallow = true; clearTimeout(swallowTimer);
-    swallowTimer = setTimeout(function () { swallow = false; }, 800);
-    stop();
-  }, true);
-  document.addEventListener("click", function (e) {
-    if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); }
-  }, true);
-  document.addEventListener("keydown", function () { if (playing()) stop(); }, true);
-})();
-
-/* sound toggle */
-(function () {
-  var video = document.getElementById("bgv"), btn = document.getElementById("soundBtn");
-  btn.addEventListener("click", function () {
-    video.muted = !video.muted;
-    btn.classList.toggle("is-unmuted", !video.muted);
-    btn.setAttribute("aria-label", video.muted ? "Unmute sound" : "Mute sound");
-    if (video.paused) video.play().catch(function () {});
-  });
-})();
 </script>
 </body>
 </html>
