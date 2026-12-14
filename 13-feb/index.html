@@ -325,11 +325,12 @@ var PRICE = "";
       "#tix .box{position:relative;background:#fff;border-radius:16px;width:min(540px,100%);height:min(720px,100%);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}" +
       "#tix .x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#f1f1f3;font:600 22px/1 Archivo,Arial,sans-serif;cursor:pointer;color:#0a0a0c}" +
       "#tix .x:focus-visible{outline:3px solid #d4119f;outline-offset:2px}" +
-      "#tix-frame{height:100%;overflow:auto}#tix-frame iframe{width:100%!important;border:0}";
+      "#tix .ld{position:absolute;inset:0;display:grid;place-items:center;font:600 15px/1.4 Archivo,Arial,sans-serif;color:rgba(10,10,12,.6)}" +
+      "#tix-frame{position:relative;height:100%;overflow:auto}#tix-frame iframe{width:100%!important;border:0}";
     document.head.appendChild(css);
     var ov = document.createElement("div");
     ov.id = "tix"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Get tickets");
-    ov.innerHTML = '<div class="box"><button type="button" class="x" aria-label="Close">&times;</button><div id="tix-frame"></div></div>';
+    ov.innerHTML = '<div class="box"><p class="ld">Loading tickets…</p><button type="button" class="x" aria-label="Close">&times;</button><div id="tix-frame"></div></div>';
     document.body.appendChild(ov);
     var built = false, lastBtn = null;
     function closeTix() { ov.classList.remove("on"); document.body.style.overflow = ""; if (lastBtn) lastBtn.focus(); }
