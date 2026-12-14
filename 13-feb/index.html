@@ -141,13 +141,12 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
   <!-- 1. EVENT BASICS + MAIN BUTTON -->
   <div class="wrap hero">
     <div>
-      <p class="k">Sat 13th Feb · London</p>
+      <p class="k">Sat 13th Feb</p>
       <h1>Singles Games Brunch</h1>
       <p class="answer">Skip the small talk. <em>Start with a game.</em></p>
       <ul class="facts">
         <li><b>When</b><span>Saturday 13th February, 11am–4pm</span></li>
         <li><b>Where</b><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Market+Place+St+Pauls+150+Cheapside+London+EC2V+6ET" target="_blank" rel="noopener">Market Place St Paul's, 150 Cheapside, EC2V 6ET</a></span></li>
-        <li><b>Ticket</b><span>Entry and a place on a team</span></li>
       </ul>
       <div class="ctas">
         <a class="btn js-main" href="#waitlist">Join the waitlist</a>
@@ -162,21 +161,6 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
       <span class="tag"><b>13</b>Feb</span>
     </div>
   </div>
-
-  <!-- 3. WHAT'S INCLUDED -->
-  <section>
-    <div class="wrap">
-      <p class="k">Your ticket</p>
-      <h2>What you get</h2>
-      <div class="tiers">
-        <div class="tier">
-          <p class="n">One ticket</p>
-          <ul><li>Entry and a place on a team</li><li>Hosted games all afternoon</li></ul>
-          <p class="p js-price" data-tier="ticket"></p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- 4. HOW IT WORKS -->
   <section>
@@ -281,7 +265,7 @@ var PRICE = "";
 /* ===================================================================== */
 
 (function () {
-  if (PRICE) document.querySelector('.js-price[data-tier="ticket"]').textContent = PRICE;
+  var pr = document.querySelector('.js-price[data-tier="ticket"]'); if (PRICE && pr) pr.textContent = PRICE;
   if (!TICKETS_URL) return;
   document.querySelectorAll(".js-main").forEach(function (a) {
     a.href = TICKETS_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Get tickets";
