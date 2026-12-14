@@ -73,7 +73,9 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
 .tier .p{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
 
 /* 4. Steps */
-.story p{font-size:clamp(17px,1.7vw,20px);line-height:1.6;max-width:58ch;margin-top:14px}.story p.sig{font-weight:700;color:var(--pink)}.story .src{font-size:14px;color:var(--muted)}
+.story p{font-size:clamp(17px,1.7vw,20px);line-height:1.6;max-width:58ch;margin-top:14px}.story .body>p:first-child{margin-top:16px}
+.story.noticed h2{max-width:24ch}.story .science{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+@media (min-width:900px){.story.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,6vw,96px);align-items:start}.story.split .body>p:first-child{margin-top:0}.story.split .head{position:sticky;top:32px}.story.split h2{margin-top:6px}}.story p.sig{font-weight:700;color:var(--pink)}.story .src{font-size:14px;color:var(--muted)}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;margin-top:28px;counter-reset:s}
 .steps li{display:grid;gap:8px;align-content:start;padding-top:16px;border-top:3px solid var(--fg)}
 .steps li:nth-child(1){border-top-color:var(--red)}.steps li:nth-child(2){border-top-color:var(--blue)}.steps li:nth-child(3){border-top-color:var(--pink)}
@@ -165,38 +167,44 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
 
   <!-- STORY 1. THEIR SATURDAY -->
   <section>
-    <div class="wrap story">
-      <h2>You know this Saturday.</h2>
+    <div class="wrap story split">
+      <div class="head">      <h2>You know this Saturday.</h2></div>
+      <div class="body">
       <p>The group chat's quiet. Everyone's coupled up or busy. You open Hinge, swipe for twenty minutes, close it, and tell yourself you'll go out next week.</p>
       <p>It's not that there's nobody out there. It's that there's nowhere left where saying hello is normal.</p>
+      </div>
     </div>
   </section>
 
   <!-- STORY 2. WHY WE STARTED -->
   <section>
-    <div class="wrap story">
-      <p class="k">Why we started</p>
-      <h2>We started this to actually know people.</h2>
+    <div class="wrap story split">
+      <div class="head">      <p class="k">Why we started</p>
+        <h2>We started this to actually know people.</h2></div>
+      <div class="body">
       <p>We'd go out, stand in a circle, shout over music, and go home knowing nothing new about anyone. So we started playing games instead. In one night you find out who's competitive, who's funny under pressure, and who you actually click with.</p>
       <p>This is that night, for single London.</p>
       <p class="sig">Mars</p>
+      </div>
     </div>
   </section>
 
   <!-- STORY 3. YOUR FIRST TEN MINUTES -->
   <section>
-    <div class="wrap story">
-      <p class="k">Your first ten minutes</p>
-      <h2>Walk in alone. Leave on a team.</h2>
+    <div class="wrap story split">
+      <div class="head">      <p class="k">Your first ten minutes</p>
+        <h2>Walk in alone. Leave on a team.</h2></div>
+      <div class="body">
       <p>At the door you're handed a team: Red or Blue. Came on your own? Grab a "came solo" sticker. You're already on a side.</p>
       <p>The host runs the games from the front. You play when a game suits you, or shout answers from your team.</p>
       <p>And somewhere around the second round, you realise you've been laughing with a stranger and forgot to check your phone.</p>
+      </div>
     </div>
   </section>
 
   <!-- STORY 4. WHAT WE'VE NOTICED -->
   <section>
-    <div class="wrap story">
+    <div class="wrap story noticed">
       <p class="k">What we've noticed</p>
       <h2>Three things we've learnt from putting strangers on teams.</h2>
       <ol class="steps">
@@ -204,8 +212,8 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
         <li><span class="num">02</span><b>The ones who come alone meet the most people</b><span>No friend to hide behind, so they talk to everyone.</span></li>
         <li><span class="num">03</span><b>Nobody remembers who won</b><span>They remember who they were laughing with.</span></li>
       </ol>
-      <p>And people like you more than you think after one conversation. That's not us, it's science.</p>
-      <p class="src">Boothby, Cooney, Sandstrom and Clark (2018), "The Liking Gap in Conversations", <i>Psychological Science</i>.</p>
+      <div class="science"><p>And people like you more than you think after one conversation. That's not us, it's science.</p>
+      <p class="src">Boothby, Cooney, Sandstrom and Clark (2018), "The Liking Gap in Conversations", <i>Psychological Science</i>.</p></div>
     </div>
   </section>
 
