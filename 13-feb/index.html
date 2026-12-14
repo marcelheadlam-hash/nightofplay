@@ -57,6 +57,7 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
 .media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media .tag{position:absolute;left:14px;top:14px;display:grid;justify-items:center;background:var(--pink);color:#fff;border-radius:14px;padding:10px 14px;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.1}
 .media .tag b{font-size:36px;font-weight:900;letter-spacing:0}
+.share{margin-top:10px;font-size:14px;color:var(--muted)}.share a,.share button{font:inherit;font-weight:700;color:var(--fg);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .trust{font-size:14px;color:var(--muted);margin-top:18px}
 .trust b{color:var(--fg);font-weight:600}
 
@@ -153,6 +154,7 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
         <span class="note js-main-note">Tickets go on sale soon. The list hears first.</span>
       </div>
       <p class="trust">Hosted by the team that's run games for <b>The Crown Estate</b> and <b>the NHS</b>.</p>
+      <p class="share"><span>Send it to a friend:</span> <a href="https://wa.me/?text=Singles%20games%20in%20London%2C%20Sat%2013th%20Feb%20%F0%9F%91%80%20https%3A%2F%2Fwww.nightofplay.com%2F13-feb%2F" target="_blank" rel="noopener">WhatsApp</a> · <button type="button" class="js-share">Share</button></p>
     </div>
     <!-- 2. SILENT LOOP OF THE ROOM -->
     <div class="media">
@@ -274,7 +276,7 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
      waitlist becomes "Can't make it? Hear about the next one."
    - Price: fill this in when it's set, e.g. "£15". Leave "" to hide.
    ===================================================================== */
-var TICKETS_URL = "";
+var TICKETS_URL = "https://www.eventbrite.co.uk/e/singles-games-brunch-tickets-2006718369663";
 var PRICE = "";
 /* ===================================================================== */
 
@@ -283,12 +285,23 @@ var PRICE = "";
   if (!TICKETS_URL) return;
   document.querySelectorAll(".js-main").forEach(function (a) {
     a.href = TICKETS_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Get tickets";
+    a.addEventListener("click", function () { if (window.nopTrack) nopTrack("InitiateCheckout"); });
   });
   var note = document.querySelector(".js-main-note");
   if (note) note.textContent = "Not ready? Join the waitlist below.";
   document.querySelector(".js-wl-kicker").textContent = "Can't make 13th Feb?";
   document.querySelector(".js-wl-head").textContent = "Hear about the next one first";
   document.querySelector(".js-wl-text").textContent = "Leave your name and email and we'll tell you when the next Night of Play date is out.";
+})();
+
+/* Share button: phone share sheet (Instagram, Messages etc.), else copy the link */
+(function () {
+  var b = document.querySelector(".js-share"); if (!b) return;
+  var url = "https://www.nightofplay.com/13-feb/";
+  b.addEventListener("click", function () {
+    if (navigator.share) { navigator.share({ title: "Singles Games · Sat 13th Feb", url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = "Link copied"; });
+  });
 })();
 
 /* Sticky button on phones: shows once the hero button has scrolled away, hides over the waitlist */
