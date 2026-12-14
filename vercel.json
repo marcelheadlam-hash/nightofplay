@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/13-feb", "destination": "/", "permanent": false },
+    { "source": "/13-feb/", "destination": "/", "permanent": false }
+  ]
+}
