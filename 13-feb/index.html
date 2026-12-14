@@ -314,22 +314,45 @@ var PRICE = "";
     a.href = TICKETS_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Get tickets";
     a.addEventListener("click", function () { if (window.nopTrack) nopTrack("InitiateCheckout"); });
   });
-  /* Pop-up checkout: Get tickets opens Eventbrite's checkout over this page.
+  /* Checkout pop-up: our own pop-up holding Eventbrite's inline checkout (no event photo).
      If Eventbrite's script doesn't load, the buttons still go to the Eventbrite page. */
   var EVENT_ID = (TICKETS_URL.match(/(\d{9,})/) || [])[1];
   if (EVENT_ID) {
+    var css = document.createElement("style");
+    css.textContent =
+      "#tix{position:fixed;inset:0;z-index:9998;background:rgba(10,10,12,.6);display:none;align-items:center;justify-content:center;padding:16px}" +
+      "#tix.on{display:flex}" +
+      "#tix .box{position:relative;background:#fff;border-radius:16px;width:min(540px,100%);height:min(720px,100%);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}" +
+      "#tix .x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#f1f1f3;font:600 22px/1 Archivo,Arial,sans-serif;cursor:pointer;color:#0a0a0c}" +
+      "#tix .x:focus-visible{outline:3px solid #d4119f;outline-offset:2px}" +
+      "#tix-frame{height:100%;overflow:auto}#tix-frame iframe{width:100%!important;border:0}";
+    document.head.appendChild(css);
+    var ov = document.createElement("div");
+    ov.id = "tix"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Get tickets");
+    ov.innerHTML = '<div class="box"><button type="button" class="x" aria-label="Close">&times;</button><div id="tix-frame"></div></div>';
+    document.body.appendChild(ov);
+    var built = false, lastBtn = null;
+    function closeTix() { ov.classList.remove("on"); document.body.style.overflow = ""; if (lastBtn) lastBtn.focus(); }
+    function openTix(btn) {
+      lastBtn = btn; ov.classList.add("on"); document.body.style.overflow = "hidden";
+      ov.querySelector(".x").focus();
+      if (!built) {
+        built = true;
+        window.EBWidgets.createWidget({
+          widgetType: "checkout", eventId: EVENT_ID, iframeContainerId: "tix-frame", iframeContainerHeight: 700,
+          onOrderComplete: function () { if (window.nopTrack) nopTrack("Purchase", { currency: "GBP" }); }
+        });
+      }
+    }
+    ov.querySelector(".x").addEventListener("click", closeTix);
+    ov.addEventListener("click", function (e) { if (e.target === ov) closeTix(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("on")) closeTix(); });
     var ebs = document.createElement("script");
     ebs.src = "https://www.eventbrite.co.uk/static/widgets/eb_widgets.js"; ebs.async = true;
     ebs.onload = function () {
       if (!window.EBWidgets) return;
-      document.querySelectorAll(".js-main").forEach(function (a, i) {
-        a.id = "eb-checkout-" + i;
-        a.addEventListener("click", function (e) { e.preventDefault(); });
-        window.EBWidgets.createWidget({
-          widgetType: "checkout", eventId: EVENT_ID, modal: true,
-          modalTriggerElementId: a.id,
-          onOrderComplete: function () { if (window.nopTrack) nopTrack("Purchase", { currency: "GBP" }); }
-        });
+      document.querySelectorAll(".js-main").forEach(function (a) {
+        a.addEventListener("click", function (e) { e.preventDefault(); openTix(a); });
       });
     };
     document.head.appendChild(ebs);
