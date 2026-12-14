@@ -549,6 +549,7 @@ document.querySelectorAll("[data-occasion]").forEach(function (b) {
       .then(function (r) {
         if (!r.ok) throw new Error();
         f.querySelectorAll("label, .send").forEach(function (el) { el.hidden = true; });
+        if (window.nopTrack) nopTrack("Contact");
         msg.className = "msg"; msg.textContent = "Thanks, we’ve got it. We’ll come back to you within 72 hours.";
       })
       .catch(function () {
@@ -569,6 +570,7 @@ document.querySelectorAll("[data-occasion]").forEach(function (b) {
       .then(function (r) {
         if (!r.ok) throw new Error();
         f.querySelectorAll("label, button, .wl-small").forEach(function (el) { el.hidden = true; });
+        if (window.nopTrack) nopTrack("Lead");
         msg.textContent = "You're on the list. We'll email you the moment the next date drops.";
       })
       .catch(function () {

@@ -434,6 +434,7 @@ document.querySelectorAll("[data-occasion]").forEach(function (b) {
       .then(function (r) {
         if (!r.ok) throw new Error();
         f.querySelectorAll("label, .send").forEach(function (el) { el.hidden = true; });
+        if (window.nopTrack) nopTrack("Contact");
         msg.className = "msg"; msg.textContent = "Thanks, we’ve got it. We’ll come back to you within 72 hours.";
       })
       .catch(function () {

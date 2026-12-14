@@ -319,6 +319,7 @@ var PRICE_FOOD  = "";
       .then(function (r) {
         if (!r.ok) throw new Error();
         f.querySelectorAll("label, button, .wl-small").forEach(function (el) { el.hidden = true; });
+        if (window.nopTrack) nopTrack("Lead");
         msg.textContent = "You're on the list. We'll email you the moment tickets drop.";
       })
       .catch(function () {
