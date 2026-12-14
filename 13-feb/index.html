@@ -314,6 +314,26 @@ var PRICE = "";
     a.href = TICKETS_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Get tickets";
     a.addEventListener("click", function () { if (window.nopTrack) nopTrack("InitiateCheckout"); });
   });
+  /* Pop-up checkout: Get tickets opens Eventbrite's checkout over this page.
+     If Eventbrite's script doesn't load, the buttons still go to the Eventbrite page. */
+  var EVENT_ID = (TICKETS_URL.match(/(\d{9,})/) || [])[1];
+  if (EVENT_ID) {
+    var ebs = document.createElement("script");
+    ebs.src = "https://www.eventbrite.co.uk/static/widgets/eb_widgets.js"; ebs.async = true;
+    ebs.onload = function () {
+      if (!window.EBWidgets) return;
+      document.querySelectorAll(".js-main").forEach(function (a, i) {
+        a.id = "eb-checkout-" + i;
+        a.addEventListener("click", function (e) { e.preventDefault(); });
+        window.EBWidgets.createWidget({
+          widgetType: "checkout", eventId: EVENT_ID, modal: true,
+          modalTriggerElementId: a.id,
+          onOrderComplete: function () { if (window.nopTrack) nopTrack("Purchase", { currency: "GBP" }); }
+        });
+      });
+    };
+    document.head.appendChild(ebs);
+  }
   var note = document.querySelector(".js-main-note");
   if (note) note.textContent = "Not ready? Join the waitlist below.";
   document.querySelector(".js-wl-kicker").textContent = "Can't make 13th Feb?";
