@@ -1,6 +1,24 @@
 {
   "redirects": [
-    { "source": "/13-feb", "destination": "/", "permanent": false },
-    { "source": "/13-feb/", "destination": "/", "permanent": false }
+    {
+      "source": "/13-feb",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/13-feb/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/rnb-night-london",
+      "destination": "/singles-events-london/",
+      "permanent": true
+    },
+    {
+      "source": "/rnb-night-london/",
+      "destination": "/singles-events-london/",
+      "permanent": true
+    }
   ]
 }
