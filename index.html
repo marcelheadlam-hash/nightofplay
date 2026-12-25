@@ -44,7 +44,7 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
 
 /* 1. Hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(12px,3vw,40px) clamp(40px,6vw,72px)}
-.hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(34px,5.6vw,66px);line-height:1.02;letter-spacing:.01em;margin-top:12px;text-wrap:balance}
+.hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(27px,3.7vw,44px);line-height:1.1;letter-spacing:.01em;margin-top:12px;text-wrap:balance}
 .hero .answer{font-family:var(--display);font-weight:700;font-size:clamp(16px,1.9vw,22px);line-height:1.3;margin-top:16px;text-wrap:balance}
 .hero .answer em{font-style:normal;color:var(--pink)}
 .facts{list-style:none;display:grid;gap:0;margin-top:22px;border-top:1px solid var(--line)}
@@ -151,8 +151,8 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
   <!-- 1. EVENT BASICS + MAIN BUTTON -->
   <div class="wrap hero">
     <div>
-      <p class="k">Sat 13th Feb</p>
-      <h1>Games Brunch</h1>
+      <p class="k">Games Brunch · Sat 13th Feb</p>
+      <h1>Your Saturday deserves better than the group chat.</h1>
       <p class="answer">Viral games <em>enjoyed by millions of people.</em></p>
       <ul class="facts">
         <li><b>When</b><span>Saturday 13th February, 11am–4pm</span></li>
@@ -173,26 +173,32 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
     </div>
   </div>
 
+  <!-- STORY 1. PROBLEM, GUIDE, PLAN (StoryBrand) -->
+  <section>
+    <div class="wrap story noticed">
+      <p class="k">The plan</p>
+      <h2>Three steps to a better Saturday.</h2>
+      <p>You want to do something fun. Nobody can agree on a date, so another weekend goes by on the sofa.</p>
+      <p>We've run games for The Crown Estate and the NHS. Now it's your turn.</p>
+      <ol class="steps">
+        <li><span class="num">01</span><b>Turn up</b><span>With friends or on your own.</span></li>
+        <li><span class="num">02</span><b>Get your team</b><span>Red or Blue, handed out at the door.</span></li>
+        <li><span class="num">03</span><b>Play</b><span>Viral games enjoyed by millions of people.</span></li>
+      </ol>
+      <p style="margin-top:28px">Go home with sore cheeks and new names in your phone. Or spend another Saturday scrolling.</p>
+    </div>
+  </section>
+
   <!-- TICKETS: Eventbrite checkout on the page -->
   <section id="tickets" hidden>
     <div class="wrap story split">
       <div class="head">
         <p class="k">Tickets</p>
         <h2>Get your ticket.</h2>
-        <p class="tix-note">Early bird tickets are limited. Come alone or bring your friends.</p>
+        <p class="tix-note">Entry and a place on a team. Early bird tickets are limited.</p>
+        <p class="tix-note"><b>Our promise:</b> Don't enjoy the first hour? Tell a host and we'll refund you.</p>
       </div>
-      <div class="body"><div id="tix-inline"><p class="ld">Loading tickets…</p></div></div>
-    </div>
-  </section>
-
-  <!-- STORY 1. THEIR SATURDAY -->
-  <section>
-    <div class="wrap story split">
-      <div class="head">      <h2>You know this Saturday.</h2></div>
-      <div class="body">
-      <p>The group chat's been trying to pick a date for three weeks. Someone's busy, someone's not replied. You stay in, scroll for an hour, and tell yourself you'll do something next week.</p>
-      <p>So here's a plan that doesn't need the group chat. Bring whoever's free, or just bring yourself.</p>
-      </div>
+      <div class="body" style="margin-top:20px"><div id="tix-inline"><p class="ld">Loading tickets…</p></div></div>
     </div>
   </section>
 
@@ -265,6 +271,7 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
         <details><summary>I'm not competitive</summary><p>You don't need to be. Nobody's pushed to the front, and cheering your team on is half the fun. The games are there to get people talking, not to find a champion.</p></details>
         <details><summary>Is it a singles event?</summary><p>No. Single, taken, on your own or with your mates, everyone's welcome. You're here to play.</p></details>
         <details><summary>What games will we play?</summary><p>Viral games enjoyed by millions of people, played live in teams with a host running the room.</p></details>
+        <details><summary>What if I don't enjoy it?</summary><p>Don't enjoy the first hour? Tell a host and we'll refund you.</p></details>
         <details><summary>What should I wear?</summary><p>Smart casual, and something you can move in.</p></details>
         <details><summary>Who's it for?</summary><p>Anyone in London who wants a Saturday with good people and something to actually do.</p></details>
         <details><summary>Can I bring a friend?</summary><p>Bring as many as you like. Decide on the day whether you play on the same team or against each other.</p></details>
@@ -353,7 +360,7 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
      waitlist becomes "Can't make it? Hear about the next one."
    - Price: fill this in when it's set, e.g. "£15". Leave "" to hide.
    ===================================================================== */
-var TICKETS_URL = "";
+var TICKETS_URL = "https://www.eventbrite.co.uk/e/singles-games-brunch-tickets-2006718369663";
 var PRICE = "";
 /* ===================================================================== */
 
