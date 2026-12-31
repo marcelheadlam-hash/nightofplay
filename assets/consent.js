@@ -95,8 +95,8 @@
     document.head.appendChild(css);
     var d = document.createElement("div");
     d.id = "nop-cookies"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookie choices");
-    d.innerHTML = '<p>We use cookies to see how people use our site and to show our events to people who visited it on Instagram and Facebook. They only switch on if you say yes. <a href="/privacy/">Privacy &amp; cookies</a></p>' +
-      '<div class="b"><button type="button" class="y">Accept</button><button type="button" class="n">Reject</button></div>';
+    d.innerHTML = '<p>Can we use cookies to show you our next dates on Instagram and Facebook, so you don\'t miss one? <a href="/privacy/">Privacy &amp; cookies</a></p>' +
+      '<div class="b"><button type="button" class="y">Yes, that\'s fine</button><button type="button" class="n">No thanks</button></div>';
     if (block) { lock(); d.setAttribute("aria-modal", "true"); }
     document.body.appendChild(d);
     d.querySelector(".y").onclick = function () { set("granted"); d.remove(); unlock(); loadAll(); };
