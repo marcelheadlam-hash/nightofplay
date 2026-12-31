@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Games Brunch · Sat 13th Feb · Market Place St Paul's · Night of Play</title>
-<meta name="description" content="Play viral games enjoyed by millions of people. Sat 13th Feb, 11am–4pm at Market Place St Paul's, London. Come with friends or on your own.">
+<title>Games Brunch · Sat 13th Feb 2027 · Market Place St Paul's · Night of Play</title>
+<meta name="description" content="Meet new people in London without the small talk. Get a team at the door and play viral games. Sat 13th Feb 2027, 11am–4pm, Market Place St Paul's. Tickets from £10.">
 <link rel="canonical" href="https://www.nightofplay.com/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -153,12 +153,13 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
   <div class="wrap hero">
     <div>
       <p class="k">Games Brunch · Sat 13th Feb</p>
-      <h1>Your Saturday deserves better than doomscrolling</h1>
-      <p class="answer">Viral games <em>enjoyed by millions of people.</em></p>
+      <h1>Want to meet new people in London without the small talk?</h1>
+      <p class="answer">Get a team at the door and play viral games <em>enjoyed by millions of people.</em> Come alone or with friends.</p>
       <ul class="facts">
-        <li><b>When</b><span>Saturday 13th February, 11am–4pm</span></li>
+        <li><b>When</b><span>Saturday 13th February 2027, 11am–4pm</span></li>
         <li><b>Where</b><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Market+Place+St+Pauls+150+Cheapside+London+EC2V+6ET" target="_blank" rel="noopener">Market Place St Paul's, 150 Cheapside, EC2V 6ET</a></span></li>
         <li><b>Food</b><span>Nine Market Place kitchens, plus the bar</span></li>
+        <li><b>Age</b><span>18+</span></li>
       </ul>
       <div class="ctas">
         <a class="btn js-main" href="#waitlist">Join the waitlist</a>
@@ -196,7 +197,11 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
       <div class="head">
         <p class="k">Tickets</p>
         <h2>Get your ticket.</h2>
-        <p class="tix-note">Entry and a place on a team. Early bird tickets are limited.</p>
+        <p class="tix-note">Every ticket gets you entry and a place on a team.</p>
+        <p class="tix-note"><b>Play, £10:</b> entry and your team.</p>
+        <p class="tix-note"><b>Play + Drink, £15:</b> adds one drink (beer, wine or a soft drink).</p>
+        <p class="tix-note"><b>Play + Drink + Food, £30:</b> adds one drink and a £10 food voucher to spend at any of the nine kitchens.</p>
+        <p class="tix-note">Sales close Friday 12th February.</p>
         <p class="tix-note"><b>Our promise:</b> Don't enjoy the first hour? Tell a host and we'll refund you.</p>
       </div>
       <div class="body" style="margin-top:20px"><div id="tix-inline"><p class="ld">Loading tickets…</p></div></div>
@@ -245,6 +250,7 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
         <li><b>The Duck Shed</b><span>Slow-roasted pulled duck in a burger, wrap or salad box.</span></li>
         <li><b>Yorkshire Burrito</b><span>A roast dinner wrapped up in a giant Yorkshire pudding.</span></li>
       </ul>
+      <p class="tr-note">The Play + Drink + Food ticket comes with a £10 voucher to spend at any of them.</p>
       <p class="tr-note">Vegetarian and vegan dishes are on the menu too. Got an allergy? Ask the kitchen before you order. Traders and menus can change.</p>
     </div>
   </section>
@@ -275,7 +281,8 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
         <details><summary>What if I don't enjoy it?</summary><p>Don't enjoy the first hour? Tell a host and we'll refund you.</p></details>
         <details><summary>What should I wear?</summary><p>Smart casual, and something you can move in.</p></details>
         <details><summary>Who's it for?</summary><p>Anyone in London who wants a Saturday with good people and something to actually do.</p></details>
-        <details><summary>Can I bring a friend?</summary><p>Bring as many as you like. Decide on the day whether you play on the same team or against each other.</p></details>
+        <details><summary>Can I bring a friend?</summary><p>Bring as many as you like. Teams are mixed at the door, so you might end up playing against them.</p></details>
+        <details><summary>Is there an age limit?</summary><p>Yes, it's 18 and over.</p></details>
         <details><summary>What if someone makes me uncomfortable?</summary><p>Find any host. We'll handle it, quietly. No pressure, no pushing, no means no.</p></details>
       </div>
     </div>
@@ -361,7 +368,7 @@ section{padding-block:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
      waitlist becomes "Can't make it? Hear about the next one."
    - Price: fill this in when it's set, e.g. "£15". Leave "" to hide.
    ===================================================================== */
-var TICKETS_URL = "https://www.eventbrite.co.uk/e/singles-games-brunch-tickets-2006718369663";
+var TICKETS_URL = "https://www.eventbrite.co.uk/e/games-brunch-tickets-2006718369663";
 var PRICE = "";
 /* ===================================================================== */
 
@@ -408,7 +415,7 @@ var PRICE = "";
     document.head.appendChild(ebs);
   }
   var note = document.querySelector(".js-main-note");
-  if (note) note.textContent = "Not ready? Join the waitlist below.";
+  if (note) note.textContent = "Tickets from £10. Not ready? Join the list below.";
   document.querySelector(".js-wl-kicker").textContent = "Can't make 13th Feb?";
   document.querySelector(".js-wl-head").textContent = "Hear about the next one first";
   document.querySelector(".js-wl-text").textContent = "Leave your name and email and we'll tell you when the next Night of Play date is out.";
