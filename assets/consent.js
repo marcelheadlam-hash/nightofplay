@@ -53,7 +53,33 @@
     if (get() === "granted" && window.fbq) fbq("track", event, data || {});
   };
 
-  function banner() {
+  /* First visit: the page is dimmed and can't be scrolled until the visitor picks Accept or Reject.
+     The privacy page stays readable, so people can read the policy before they choose. */
+  var wall = null;
+  function stop(e) { if (!e.target.closest || !e.target.closest("#nop-cookies")) e.preventDefault(); }
+  function keys(e) {
+    if (e.target.closest && e.target.closest("#nop-cookies")) return;
+    if ([" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "Home", "End"].indexOf(e.key) > -1) e.preventDefault();
+  }
+  function lock() {
+    if (wall) return;
+    wall = document.createElement("div"); wall.id = "nop-cookie-wall";
+    document.body.appendChild(wall);
+    document.documentElement.classList.add("nop-locked");
+    document.addEventListener("wheel", stop, { passive: false });
+    document.addEventListener("touchmove", stop, { passive: false });
+    document.addEventListener("keydown", keys);
+  }
+  function unlock() {
+    if (!wall) return;
+    wall.remove(); wall = null;
+    document.documentElement.classList.remove("nop-locked");
+    document.removeEventListener("wheel", stop, { passive: false });
+    document.removeEventListener("touchmove", stop, { passive: false });
+    document.removeEventListener("keydown", keys);
+  }
+
+  function banner(block) {
     if (document.getElementById("nop-cookies")) return;
     var css = document.createElement("style");
     css.textContent =
@@ -61,24 +87,30 @@
       "#nop-cookies p{margin:0}#nop-cookies a{color:inherit}" +
       "#nop-cookies .b{display:flex;flex-wrap:wrap;gap:10px}" +
       "#nop-cookies button{font:700 12px/1 Orbitron,'Arial Black',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;border-radius:999px;cursor:pointer;border:2px solid #0a0a0c}" +
-      "#nop-cookies .y{background:#0a0a0c;color:#fff}#nop-cookies .n{background:#fff;color:#0a0a0c}";
+      "#nop-cookies .y{background:#0a0a0c;color:#fff}#nop-cookies .n{background:#fff;color:#0a0a0c}" +
+      "#nop-cookie-wall{position:fixed;inset:0;z-index:9998;background:rgba(10,10,12,.55)}" +
+      "html.nop-locked,html.nop-locked body{overflow:hidden!important;overscroll-behavior:none}" +
+      "html.nop-locked #nop-cookies{bottom:auto;top:50%;transform:translateY(-50%)}" +
+      "html.nop-locked #nop-cookies .b button{flex:1}";
     document.head.appendChild(css);
     var d = document.createElement("div");
     d.id = "nop-cookies"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookie choices");
     d.innerHTML = '<p>We use cookies to see how people use our site and to show our events to people who visited it on Instagram and Facebook. They only switch on if you say yes. <a href="/privacy/">Privacy &amp; cookies</a></p>' +
       '<div class="b"><button type="button" class="y">Accept</button><button type="button" class="n">Reject</button></div>';
+    if (block) { lock(); d.setAttribute("aria-modal", "true"); }
     document.body.appendChild(d);
-    d.querySelector(".y").onclick = function () { set("granted"); d.remove(); loadAll(); };
-    d.querySelector(".n").onclick = function () { set("denied"); d.remove(); clearCookies(); };
+    d.querySelector(".y").onclick = function () { set("granted"); d.remove(); unlock(); loadAll(); };
+    d.querySelector(".n").onclick = function () { set("denied"); d.remove(); unlock(); clearCookies(); };
+    if (block) { try { d.querySelector(".y").focus({ preventScroll: true }); } catch (e) {} }
   }
 
-  window.nopCookieSettings = function () { banner(); };
+  window.nopCookieSettings = function () { banner(false); };
 
   function start() {
     if (!GA_ID && !PIXEL_ID) return; // nothing set up yet: no banner, no cookies
     var c = get();
     if (c === "granted") loadAll();
-    else if (c !== "denied") banner();
+    else if (c !== "denied") banner(!/^\/privacy\/?$/.test(location.pathname));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
