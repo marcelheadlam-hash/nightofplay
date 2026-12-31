@@ -27,11 +27,13 @@
   function loadGTM() {
     if (!GTM_ID || window.__nopGTM) return;
     window.__nopGTM = true;
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    // Same code Google Analytics gives for this container, run only after consent.
     var s = document.createElement("script");
     s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
     document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
   }
 
   function loadPixel() {
