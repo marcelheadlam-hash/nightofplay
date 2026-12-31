@@ -12,12 +12,52 @@
     },
     {
       "source": "/rnb-night-london",
-      "destination": "/singles-events-london/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/rnb-night-london/",
-      "destination": "/singles-events-london/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/singles-brunch-london",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/singles-brunch-london/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/singles-events-london",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/singles-events-london/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/valentines-singles-london",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/valentines-singles-london/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/speed-dating-alternative-london",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/speed-dating-alternative-london/",
+      "destination": "/",
       "permanent": true
     }
   ]
