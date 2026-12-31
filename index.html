@@ -394,9 +394,9 @@ var PRICE = "";
   if (EVENT_ID && box) {
     var css = document.createElement("style");
     css.textContent =
-      "#tix-inline{position:relative;min-height:620px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}" +
+      "#tix-inline{position:relative;min-height:720px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}" +
       "#tix-inline .ld{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:15px;color:var(--muted)}" +
-      "#tix-inline iframe{position:relative;width:100%!important;border:0;display:block}" +
+      "#tix-inline iframe{position:relative;width:100%!important;height:720px!important;min-height:720px;border:0;display:block}" +
       ".tix-note{font-size:16px;line-height:1.5;color:var(--muted);margin-top:12px;max-width:32ch}";
     document.head.appendChild(css);
     var fail = function () {
@@ -408,7 +408,7 @@ var PRICE = "";
     ebs.onload = function () {
       if (!window.EBWidgets) return fail();
       window.EBWidgets.createWidget({
-        widgetType: "checkout", eventId: EVENT_ID, iframeContainerId: "tix-inline", iframeContainerHeight: 620,
+        widgetType: "checkout", eventId: EVENT_ID, iframeContainerId: "tix-inline", iframeContainerHeight: 720,
         onOrderComplete: function () { if (window.nopTrack) nopTrack("Purchase", { currency: "GBP" }); }
       });
       /* Every main button opens the checkout as a pop-up. If the pop-up hasn't appeared a moment
