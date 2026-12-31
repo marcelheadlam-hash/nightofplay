@@ -4,6 +4,7 @@
    PIXEL_ID: your Meta dataset (pixel) ID from Events Manager. Leave "" to keep the pixel off. */
 (function () {
   var GA_ID = "";
+  var GTM_ID = "GTM-WXPGFC9H"; // Google Tag Manager container. Leave "" to keep it off.
   var PIXEL_ID = "1031482912713385";
   var KEY = "nop-cookie-consent";
 
@@ -23,6 +24,16 @@
   }
 
   /* Meta's standard pixel base code */
+  function loadGTM() {
+    if (!GTM_ID || window.__nopGTM) return;
+    window.__nopGTM = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+    document.head.appendChild(s);
+  }
+
   function loadPixel() {
     if (!PIXEL_ID || window.__nopPixel) return;
     window.__nopPixel = true;
@@ -35,7 +46,7 @@
     fbq("track", "PageView");
   }
 
-  function loadAll() { loadGA(); loadPixel(); }
+  function loadAll() { loadGA(); loadGTM(); loadPixel(); }
 
   function clearCookies() {
     var host = location.hostname.replace(/^www\./, "");
@@ -107,7 +118,7 @@
   window.nopCookieSettings = function () { banner(false); };
 
   function start() {
-    if (!GA_ID && !PIXEL_ID) return; // nothing set up yet: no banner, no cookies
+    if (!GA_ID && !GTM_ID && !PIXEL_ID) return; // nothing set up yet: no banner, no cookies
     var c = get();
     if (c === "granted") loadAll();
     else if (c !== "denied") banner(!/^\/privacy\/?$/.test(location.pathname));
