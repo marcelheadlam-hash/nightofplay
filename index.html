@@ -409,7 +409,15 @@ var PRICE = "";
       if (!window.EBWidgets) return fail();
       window.EBWidgets.createWidget({
         widgetType: "checkout", eventId: EVENT_ID, iframeContainerId: "tix-inline", iframeContainerHeight: 720,
-        onOrderComplete: function () { if (window.nopTrack) nopTrack("Purchase", { currency: "GBP" }); }
+        onOrderComplete: function (o) { if (window.nopTrack) nopTrack("Purchase", { currency: "GBP", order_id: o && o.orderId }); }
+      });
+      /* Counts the first time someone clicks into the ticket box on the page */
+      var touched = false;
+      window.addEventListener("blur", function () {
+        setTimeout(function () {
+          var el = document.activeElement;
+          if (!touched && el && el.tagName === "IFRAME" && box.contains(el)) { touched = true; if (window.nopTrack) nopTrack("TicketBoxTouched"); }
+        }, 0);
       });
       /* Every main button opens the checkout as a pop-up. If the pop-up hasn't appeared a moment
          after the tap, the page scrolls to the ticket box instead, so a tap always leads to tickets. */
@@ -426,7 +434,7 @@ var PRICE = "";
         try {
           window.EBWidgets.createWidget({
             widgetType: "checkout", eventId: EVENT_ID, modal: true, modalTriggerElementId: a.id,
-            onOrderComplete: function () { if (window.nopTrack) nopTrack("Purchase", { currency: "GBP" }); }
+            onOrderComplete: function (o) { if (window.nopTrack) nopTrack("Purchase", { currency: "GBP", order_id: o && o.orderId }); }
           });
         } catch (err) {}
         a.addEventListener("click", function (e) {

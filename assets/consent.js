@@ -62,8 +62,19 @@
   }
 
   /* Pages call nopTrack("Lead") etc. It only sends anything if the visitor accepted. */
+  /* One call sends each step to both Meta and Google Analytics, only after consent.
+     TicketBoxTouched (someone clicks into the ticket box on the page) goes to Analytics only. */
+  var GA_NAMES = { InitiateCheckout: "begin_checkout", Purchase: "purchase", Lead: "generate_lead", TicketBoxTouched: "ticket_box_touched" };
   window.nopTrack = function (event, data) {
-    if (get() === "granted" && window.fbq) fbq("track", event, data || {});
+    if (get() !== "granted") return;
+    data = data || {};
+    if (window.fbq && event !== "TicketBoxTouched") fbq("track", event, data);
+    if (window.gtag) {
+      var g = {};
+      if (data.currency) g.currency = data.currency;
+      if (data.order_id) g.transaction_id = String(data.order_id);
+      gtag("event", GA_NAMES[event] || event, g);
+    }
   };
 
   /* First visit: the page is dimmed and can't be scrolled until the visitor picks Accept or Reject.
