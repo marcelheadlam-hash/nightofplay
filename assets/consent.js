@@ -77,64 +77,47 @@
     }
   };
 
-  /* First visit: the page is dimmed and can't be scrolled until the visitor picks Accept or Reject.
-     The privacy page stays readable, so people can read the policy before they choose. */
-  var wall = null;
-  function stop(e) { if (!e.target.closest || !e.target.closest("#nop-cookies")) e.preventDefault(); }
-  function keys(e) {
-    if (e.target.closest && e.target.closest("#nop-cookies")) return;
-    if ([" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "Home", "End"].indexOf(e.key) > -1) e.preventDefault();
-  }
-  function lock() {
-    if (wall) return;
-    wall = document.createElement("div"); wall.id = "nop-cookie-wall";
-    document.body.appendChild(wall);
-    document.documentElement.classList.add("nop-locked");
-    document.addEventListener("wheel", stop, { passive: false });
-    document.addEventListener("touchmove", stop, { passive: false });
-    document.addEventListener("keydown", keys);
-  }
-  function unlock() {
-    if (!wall) return;
-    wall.remove(); wall = null;
-    document.documentElement.classList.remove("nop-locked");
-    document.removeEventListener("wheel", stop, { passive: false });
-    document.removeEventListener("touchmove", stop, { passive: false });
-    document.removeEventListener("keydown", keys);
-  }
-
-  function banner(block) {
+  /* Cookie choice: a slim bar along the bottom. It never blocks the page: visitors can read,
+     scroll and buy without answering. Nothing is tracked unless they tap Yes.
+     On pages with the phone ticket bar, it sits just above that bar. */
+  function banner() {
     if (document.getElementById("nop-cookies")) return;
     var css = document.createElement("style");
     css.textContent =
-      "#nop-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#0a0a0c;border:1px solid rgba(10,10,12,.16);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.12);padding:18px 20px;font:15px/1.5 Archivo,'Helvetica Neue',Arial,sans-serif;display:grid;gap:12px}" +
-      "#nop-cookies p{margin:0}#nop-cookies a{color:inherit}" +
-      "#nop-cookies .b{display:flex;flex-wrap:wrap;gap:10px}" +
-      "#nop-cookies button{font:700 12px/1 Orbitron,'Arial Black',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;border-radius:999px;cursor:pointer;border:2px solid #0a0a0c}" +
+      "#nop-cookies{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;color:#0a0a0c;border-top:1px solid rgba(10,10,12,.16);box-shadow:0 -4px 18px rgba(0,0,0,.08);padding:9px 16px;font:14px/1.35 Archivo,'Helvetica Neue',Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px}" +
+      "#nop-cookies p{margin:0}#nop-cookies a{color:inherit}#nop-cookies .s{display:none}" +
+      "#nop-cookies .b{display:flex;gap:8px;flex-shrink:0}" +
+      "#nop-cookies button{font:700 11px/1 Orbitron,'Arial Black',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;border-radius:999px;cursor:pointer;border:2px solid #0a0a0c}" +
       "#nop-cookies .y{background:#0a0a0c;color:#fff}#nop-cookies .n{background:#fff;color:#0a0a0c}" +
-      "#nop-cookie-wall{position:fixed;inset:0;z-index:9998;background:rgba(10,10,12,.55)}" +
-      "html.nop-locked,html.nop-locked body{overflow:hidden!important;overscroll-behavior:none}" +
-      "html.nop-locked #nop-cookies{bottom:auto;top:50%;transform:translateY(-50%)}" +
-      "html.nop-locked #nop-cookies .b button{flex:1}";
+      "@media(max-width:700px){#nop-cookies{padding:8px 12px;gap:10px;font-size:12.5px;line-height:1.3;justify-content:space-between}#nop-cookies .l{display:none}#nop-cookies .s{display:inline}#nop-cookies button{padding:9px 12px}}";
     document.head.appendChild(css);
     var d = document.createElement("div");
-    d.id = "nop-cookies"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookie choices");
-    d.innerHTML = '<p>Can we use cookies to show you our next dates on Instagram and Facebook, so you don\'t miss one? <a href="/privacy/">Privacy &amp; cookies</a></p>' +
-      '<div class="b"><button type="button" class="y">Yes, that\'s fine</button><button type="button" class="n">No thanks</button></div>';
-    if (block) { lock(); d.setAttribute("aria-modal", "true"); }
+    d.id = "nop-cookies"; d.setAttribute("role", "region"); d.setAttribute("aria-label", "Cookie choices");
+    d.innerHTML = '<p><span class="l">Can we use cookies to show you our next dates on Instagram and Facebook, so you don\'t miss one?</span>' +
+      '<span class="s">Cookies to show you our next dates on Instagram and Facebook?</span> <a href="/privacy/">Privacy</a></p>' +
+      '<div class="b"><button type="button" class="y">Yes</button><button type="button" class="n">No</button></div>';
     document.body.appendChild(d);
-    d.querySelector(".y").onclick = function () { set("granted"); d.remove(); unlock(); loadAll(); };
-    d.querySelector(".n").onclick = function () { set("denied"); d.remove(); unlock(); clearCookies(); };
-    if (block) { try { d.querySelector(".y").focus({ preventScroll: true }); } catch (e) {} }
+    var bar = document.getElementById("sticky"), mo = null;
+    function place() {
+      var up = bar && bar.classList.contains("on") && getComputedStyle(bar).display !== "none" ? bar.offsetHeight : 0;
+      d.style.bottom = up + "px";
+      d.style.paddingBottom = up ? "" : "calc(9px + env(safe-area-inset-bottom))";
+    }
+    place();
+    if (bar && "MutationObserver" in window) { mo = new MutationObserver(place); mo.observe(bar, { attributes: true, attributeFilter: ["class"] }); }
+    window.addEventListener("resize", place);
+    function done() { d.remove(); if (mo) mo.disconnect(); window.removeEventListener("resize", place); }
+    d.querySelector(".y").onclick = function () { set("granted"); done(); loadAll(); };
+    d.querySelector(".n").onclick = function () { set("denied"); done(); clearCookies(); };
   }
 
-  window.nopCookieSettings = function () { banner(false); };
+  window.nopCookieSettings = function () { banner(); };
 
   function start() {
     if (!GA_ID && !GTM_ID && !PIXEL_ID) return; // nothing set up yet: no banner, no cookies
     var c = get();
     if (c === "granted") loadAll();
-    else if (c !== "denied") banner(!/^\/privacy\/?$/.test(location.pathname));
+    else if (c !== "denied") banner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
